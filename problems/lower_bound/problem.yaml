@@ -1,0 +1,4 @@
+title: Lower bound queries
+time_ms: 1000
+mem_mb: 256
+constraints: "1 <= n, q <= 200000, a non-decreasing, |a_i|, |x| <= 1e9"

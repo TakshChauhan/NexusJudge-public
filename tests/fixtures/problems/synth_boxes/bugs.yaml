@@ -1,0 +1,34 @@
+# Synthetic: see README.md. The dataset origins only exercise the loader's dataset rules.
+floor_div:
+  origin: codeflaws
+  source: synthetic-floor-div
+  category: off-by-one
+  stress: small
+  notes: rounds down, so the last partly filled box is missing.
+always_extra:
+  origin: codeflaws
+  source: synthetic-always-extra
+  category: off-by-one
+  stress: small
+  notes: adds a box even when k divides n.
+sum_int:
+  origin: codeflaws
+  source: synthetic-sum-int
+  category: overflow
+  stress: max
+  notes: n + k wraps in 32 bits, which needs values above 2^31 in total.
+unit_box:
+  origin: codehacks
+  source: synthetic-unit-box
+  category: edge-n1
+  stress: small
+  notes: answers 1 whenever k is 1.
+  witness: [hack_unit_box]
+limit_as_eof:
+  origin: codehacks
+  source: synthetic-limit-as-eof
+  subset: stress_resistant
+  category: sentinel
+  stress: missed
+  notes: the largest legal n is treated as an end marker, so the answer is 0.
+  witness: [hack_limit_as_eof]

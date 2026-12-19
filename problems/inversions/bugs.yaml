@@ -1,0 +1,32 @@
+count_int:
+  origin: claude
+  category: overflow
+  stress: max
+  notes: int counter. Needs > 2^31 inversions, i.e. n >= 65538; a random max-size array has ~1e10.
+ties:
+  origin: claude
+  category: off-by-one
+  stress: small
+  notes: counts a_i >= a_j (takes the right element on equality). Needs duplicate values.
+merge_count:
+  origin: claude
+  category: off-by-one
+  stress: small
+  notes: adds mid - i - 1 instead of mid - i.
+tle_quadratic:
+  origin: claude
+  category: tle
+  stress: max
+  notes: correct O(n^2) double loop.
+bit_no_compress:
+  origin: claude
+  category: bounds
+  stress: small
+  notes: Fenwick tree indexed by raw value with size 1e6+1. Values > 1e6 write out of bounds (RE).
+reversed_shortcut_int:
+  origin: claude
+  category: overflow-structure
+  stress: missed
+  notes: shortcut for a strictly decreasing array prints n * (n - 1) / 2 in int. Overflows only for a strictly
+    decreasing array with n >= 46341, which random never generates.
+  witness: [06_witness_reversed_big]

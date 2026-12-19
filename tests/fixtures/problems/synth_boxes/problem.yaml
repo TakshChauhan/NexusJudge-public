@@ -1,0 +1,4 @@
+title: Boxes needed (synthetic fixture)
+time_ms: 1000
+mem_mb: 256
+constraints: "1 <= n, k <= 2e9"

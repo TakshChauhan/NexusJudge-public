@@ -1,0 +1,40 @@
+non_strict:
+  origin: claude
+  category: off-by-one
+  stress: small
+  notes: upper_bound, so it computes the longest non-decreasing subsequence. Needs duplicates.
+n1_zero:
+  origin: claude
+  category: edge-n1
+  stress: small
+  notes: O(n^2) DP whose answer loop starts at i = 1. Prints 0 for n = 1, correct otherwise (and TLE at max).
+greedy_no_replace:
+  origin: claude
+  category: logic
+  stress: small
+  notes: only appends when a > tails.back(), never replaces; that's the greedy run from a_1.
+tle_quadratic:
+  origin: claude
+  category: tle
+  stress: max
+  notes: correct O(n^2) DP.
+inf_sentinel:
+  origin: claude
+  category: sentinel
+  stress: missed
+  notes: unused tails hold INF = 1e9, a legal value, so a subsequence ending in 1e9 is not counted. Needs a value
+    of exactly 1e9.
+  witness: [06_witness_max_value]
+neg_sentinel:
+  origin: claude
+  category: sentinel
+  stress: missed
+  notes: guard d[0] = -1e9 with a strict d[l-1] < a check, so a value of exactly -1e9 never starts a subsequence.
+    Needs -1e9 to matter for the LIS.
+  witness: [07_witness_min_value]
+linear_tails_tle:
+  origin: claude
+  category: tle-structure
+  stress: missed
+  notes: linear scan of tails, O(n * LIS). A random max array has LIS ~ 1e3, fast; an increasing one has 2e5.
+  witness: [08_witness_increasing_big]

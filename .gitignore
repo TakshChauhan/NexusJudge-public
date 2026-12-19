@@ -1,0 +1,17 @@
+build/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+experiments/bin/
+.claude/settings.local.json
+.DS_Store
+runs/
+data/
+# Secrets never live in the repo (the key file is ~/.config/nexusjudge/env); these catch a stray copy.
+.env
+.env.*
+*.env
+env
+*.pem
+*.key

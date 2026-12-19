@@ -1,0 +1,27 @@
+touching:
+  origin: claude
+  category: off-by-one
+  stress: small
+  notes: merges only if l < end, so [1,2] and [2,3] stay separate.
+no_max_end:
+  origin: claude
+  category: logic
+  stress: small
+  notes: on merge sets end = r instead of max(end, r); a contained interval shrinks the merged one.
+unsorted:
+  origin: claude
+  category: logic
+  stress: small
+  notes: forgets to sort; correct only when the input is already sorted.
+sort_by_end:
+  origin: claude
+  category: logic
+  stress: small
+  notes: sorts by right end. [1,10] after [2,3] merges into [2,10].
+out_buffer:
+  origin: claude
+  category: boundary-size
+  stress: missed
+  notes: fixed 2 MiB output buffer that drops lines instead of flushing. Random max-size outputs peak at 1.46 MB
+    (measured over the 20 max-arm seeds); needs ~1e5+ disjoint intervals with long coordinates.
+  witness: [06_witness_big_output]

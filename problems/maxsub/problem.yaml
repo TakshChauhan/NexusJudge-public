@@ -1,0 +1,4 @@
+title: Maximum subarray sum
+time_ms: 1000
+mem_mb: 256
+constraints: "1 <= n <= 200000, |a_i| <= 1e9"

@@ -1,0 +1,34 @@
+overflow:
+  origin: claude
+  category: overflow
+  stress: small
+  notes: int accumulator. Needs values near 1e9, which tiny never generates (bound 10).
+all_negative:
+  origin: claude
+  category: edge-empty
+  stress: small
+  notes: best starts at 0, i.e. allows the empty subarray. Wrong when every value is negative.
+skip_last:
+  origin: claude
+  category: off-by-one
+  stress: small
+  notes: loop stops at n-2. Wrong when the best subarray uses a_n; prints LLONG_MIN for n=1.
+tle_quadratic:
+  origin: claude
+  category: tle
+  stress: max
+  notes: correct O(n^2) over all subarrays. Only n=2e5 exposes it.
+hybrid_all_negative:
+  origin: claude
+  category: boundary-size
+  stress: missed
+  notes: O(n^2) brute for n <= 3000, Kadane allowing the empty subarray above. Needs n > 3000 AND every value
+    negative; small inputs take the safe path and a random max-size array is never all negative.
+  witness: [06_witness_big_all_negative]
+hybrid_skip_last:
+  origin: claude
+  category: boundary-size
+  stress: missed
+  notes: O(n^2) brute for n <= 3000, Kadane that skips a_n above. Needs n > 3000 and the best subarray to end
+    at a_n; a random max-size array almost never has that.
+  witness: [07_witness_big_best_at_end]

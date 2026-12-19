@@ -1,0 +1,9 @@
+# Exact versions of the Python packages the suite was run with (pyproject.toml lists the direct ones).
+# Direct: PyYAML (problem/bug config) and pytest (tests); the rest are pytest's own dependencies.
+# Versions only, no hashes. Python 3.14.4 on Ubuntu 26.04 (aarch64).
+PyYAML==6.0.3
+pytest==9.2.0
+iniconfig==2.3.1
+packaging==26.3
+pluggy==1.7.0
+Pygments==2.21.0

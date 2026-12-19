@@ -1,0 +1,39 @@
+upper:
+  origin: claude
+  category: off-by-one
+  stress: small
+  notes: upper_bound instead of lower_bound. Wrong whenever x equals some a_i.
+no_end:
+  origin: claude
+  category: off-by-one
+  stress: small
+  notes: binary search over [0, n-1], so it never answers n+1 (x greater than every a_i).
+lo_mid_loop:
+  origin: claude
+  category: tle
+  stress: small
+  notes: lo = mid instead of mid + 1. Infinite loop once hi = lo + 1 and a[lo] < x. TLE even at n=2.
+any_equal:
+  origin: claude
+  category: logic
+  stress: small
+  notes: returns as soon as a[mid] == x, not the first such index. Needs duplicates equal to x.
+tle_linear:
+  origin: claude
+  category: tle
+  stress: max
+  notes: correct linear scan per query, O(nq) = 4e10 at max size.
+x_min_sentinel:
+  origin: claude
+  category: sentinel
+  stress: missed
+  notes: guard a[0] = -1e9 is searched too, so x = -1e9 answers 0. Needs a query exactly -1e9 (random hits it
+    with probability ~1/2e9 per query).
+  witness: [05_witness_x_min]
+dup_walk_tle:
+  origin: claude
+  category: tle-structure
+  stress: missed
+  notes: finds any equal element, then walks left over the run. O(n) per query on long runs of equal values;
+    random max arrays have runs of <= ~100.
+  witness: [06_witness_all_equal_big]

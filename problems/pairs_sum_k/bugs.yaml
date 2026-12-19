@@ -1,0 +1,48 @@
+self_pair:
+  origin: claude
+  category: off-by-one
+  stress: small
+  notes: c * (c + 1) / 2 for v == k - v, i.e. counts i == j.
+ordered:
+  origin: claude
+  category: logic
+  stress: small
+  notes: drops the v < w condition, so every pair with v != w is counted twice.
+count_int:
+  origin: claude
+  category: overflow
+  stress: missed
+  notes: int total. Needs > 2^31 pairs, e.g. 2e5 equal values with 2v = k. Random arrays never have that
+    many pairs.
+  witness: [06_witness_count_overflow]
+two_pointer_dups:
+  origin: claude
+  category: logic
+  stress: small
+  notes: sorted two pointers that move both ends on a match, so runs of duplicates are undercounted.
+tle_quadratic:
+  origin: claude
+  category: tle
+  stress: max
+  notes: correct O(n^2) double loop.
+count_mult_int:
+  origin: claude
+  category: overflow-structure
+  stress: missed
+  notes: total is long long but per-value counts are int, so c * (c - 1) overflows once one value with 2v = k
+    appears >= 46341 times. Test 07 (50000 zeros) separates it from count_int, since its total fits in int.
+  witness: [07_witness_count_product]
+run_quadratic:
+  origin: claude
+  category: tle-structure
+  stress: missed
+  notes: two pointers, but a run with 2v = k is counted pair by pair. O(c^2) for c equal values; random max
+    arrays have c <= ~100.
+  witness: [06_witness_count_overflow]
+antihash:
+  origin: claude
+  category: tle-antihash
+  stress: missed
+  notes: correct, with unordered_map. libstdc++ uses identity hash and 42043 buckets for 20754..42043 keys
+    (measured), so 40000 distinct multiples of 42043 share one bucket. Random keys never collide like that.
+  witness: [08_witness_antihash]
